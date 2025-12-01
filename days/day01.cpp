@@ -1,4 +1,5 @@
 #include "aoc/day_registry.h"
+#include "aoc/utils.h"
 
 #include <algorithm>
 #include <numeric>
@@ -9,22 +10,36 @@
 
 namespace {
 
-std::vector<int> parse_numbers(std::string_view input) {
-  std::vector<int> numbers;
-  std::istringstream stream{std::string(input)};
-  std::string line;
-  while (std::getline(stream, line)) {
+const int TOTAL_LEN = 100;
+
+std::string solve_part1(std::string_view input) {
+  int point = 50;
+  int ans = 0;
+  for (const std::string &line : aoc::split_by(input, '\n')) {
     if (line.empty()) {
       continue;
     }
-    numbers.push_back(std::stoi(line));
+    char direction = line[0];
+    int value = std::stoi(line.substr(1));
+    if (direction == 'L') {
+      point -= value;
+      while (point < 0) {
+        point += TOTAL_LEN;
+      }
+    } else {
+      point += value;
+      while (point >= TOTAL_LEN) {
+        point -= TOTAL_LEN;
+      }
+    }
+    if (point == 0) {
+      ans += 1;
+    }
   }
-  return numbers;
+  return std::to_string(ans);
 }
 
-std::string solve_part1(std::string_view input) { return "example answer"; }
-
-std::string solve_part2(std::string_view input) { return "example answer"; }
+std::string solve_part2(std::string_view input) { return "example"; }
 
 } // namespace
 

@@ -5,6 +5,9 @@
 #include <limits>
 #include <sstream>
 #include <stdexcept>
+#include <string>
+#include <string_view>
+#include <vector>
 
 namespace aoc {
 
@@ -33,6 +36,21 @@ std::filesystem::path default_input_path(int day) {
   std::ostringstream oss;
   oss << "inputs/day" << std::setfill('0') << std::setw(2) << day << ".txt";
   return std::filesystem::path{oss.str()};
+}
+
+std::vector<std::string> split_by(std::string_view str, char delimiter) noexcept {
+  std::vector<std::string> parts;
+  std::size_t start = 0;
+  while (true) {
+    const auto end = str.find(delimiter, start);
+    if (end == std::string_view::npos) {
+      parts.emplace_back(str.substr(start));
+      break;
+    }
+    parts.emplace_back(str.substr(start, end - start));
+    start = end + 1;
+  }
+  return parts;
 }
 
 } // namespace aoc
